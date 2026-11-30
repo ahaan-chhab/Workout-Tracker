@@ -1,46 +1,87 @@
 # FitTrack
 
-## Project Goal
+FitTrack is a Java program for logging workouts and keeping track of exercise progress.
 
-FitTrack is a Java workout tracker. It lets users record exercises, sets, reps, and weights. Users can also view their workout history and see their strength progress.
+## The Problem
 
-## Problem
+When working out regularly, it can be hard to remember how much weight you lifted or how many reps you completed in previous sessions. I wanted a way to save that information so I could look back at older workouts and see how my performance has changed.
 
-Keeping track of workouts can be difficult without a place to store previous exercises and weights. FitTrack makes it easier to record workouts and compare performance over time.
+FitTrack lets users record their workouts and keeps that information saved between sessions.
 
 ## How It Works
 
-Users choose an option from the main menu to log a workout, view their history, track progress, or view personal records. Workout information is saved in a CSV file so it is still available when the program is reopened.
+When the program starts, it displays a menu with five options:
+
+1. **Log Workout:** Enter an exercise, sets, reps, and weight. The current date is recorded automatically.
+2. **View Workout History:** See all previously saved workouts.
+3. **Track Progress:** Look at previous entries for a specific exercise and find the highest weight recorded.
+4. **View Personal Records:** See the highest weight recorded for each exercise.
+5. **Exit:** Close the program.
+
+All workout information is saved in `data/workouts.csv`. When FitTrack starts, it reads the file and loads the previous workouts. New entries are added to the file so they are still there the next time the program runs.
 
 ## Tech Stack
 
 - **Language:** Java
-- **Libraries:** Scanner, ArrayList, File, FileWriter, LocalDate
-- **Tools:** Git, GitHub, and VS Code
+- **Libraries:** Scanner, ArrayList, File, FileWriter, IOException, LocalDate
+- **Tools:** Visual Studio Code, Git, GitHub
 - **Storage:** CSV file
 - **Interface:** Command-line menu
 
 ## Project Structure
 
-- `src/` - Java source code.
-- `data/` - Saved workout information.
-- `docs/` - Project diagrams and planning documents.
-- `tests/` - Testing notes and test cases.
+```text
+Workout-Tracker/
+├── src/
+│   ├── Main.java
+│   ├── Workout.java
+│   └── WorkoutManager.java
+├── data/
+│   └── workouts.csv
+├── docs/
+│   └── system-diagram.png
+├── .gitignore
+└── README.md
+```
 
 ## How to Run
 
-1. Clone this repository.
-2. Open the project folder in VS Code.
-3. Make sure Java is installed.
-4. Open a terminal in the project folder.
-5. Run:
+### Requirements
 
-```bash
-javac src/*.java
-java -cp src Main
-```
+- Java Development Kit (JDK) 25 or a compatible version.
+- Git.
+
+### Setup Instructions
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/ahaan-chhab/Workout-Tracker.git
+   ```
+
+2. Open the project folder:
+
+   ```bash
+   cd Workout-Tracker
+   ```
+
+3. Compile the Java files:
+
+   ```bash
+   javac src/*.java
+   ```
+
+4. Start the program:
+
+   ```bash
+   java -cp src Main
+   ```
+
+The FitTrack menu should now appear in the terminal.
 
 ## Example
+
+### Logging a Workout
 
 ```text
 Welcome to FitTrack!
@@ -60,19 +101,37 @@ Number of sets: 3
 Reps per set: 10
 Weight (lbs): 135
 Workout saved!
+
+Add another exercise? (yes/no): no
+```
+
+### Viewing Personal Records
+
+If Bench Press has been recorded at both 135 and 145 pounds, the personal records menu will show:
+
+```text
+===== PERSONAL RECORDS =====
+Bench Press: 145.0 lbs
 ```
 
 ## Roadmap
 
-- [x] Create the command-line menu.
-- [x] Log exercises, sets, reps, and weights.
-- [x] Save workout history to a file.
-- [x] View previous workouts.
-- [x] Track exercise progress.
-- [x] Track personal records.
-- [ ] Add progress graphs.
-- [ ] Create custom workout routines.
+### Completed
+
+- [x] Set up the command-line menu.
+- [x] Allow users to log exercises, sets, reps, and weights.
+- [x] Record the date of each workout.
+- [x] Save workouts to a CSV file.
+- [x] Load saved workouts when the program starts.
+- [x] Display workout history.
+- [x] Track progress for individual exercises.
+- [x] Display personal records.
+
+### Future Improvements
+
+- [ ] Add graphs to show changes in exercise performance.
+- [ ] Allow users to create their own workout routines.
 
 ## Demo
 
-Add your project demonstration video link here.
+[Watch the FitTrack Video Walkthrough](https://youtu.be/MGbMDc_w4hE?si=0m2Mlyd3eaZwhuAF)
