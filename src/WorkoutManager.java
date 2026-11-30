@@ -1,4 +1,3 @@
-
 import java.util.ArrayList;
 import java.util.Scanner;
 import java.io.File;
@@ -42,6 +41,8 @@ public class WorkoutManager {
         System.out.println("\n===== PROGRESS: " + exercise + " =====");
 
         for (Workout workout : workouts) {
+
+            // Ignore capitalization so users do not need to type the exercise name exactly.
             if (workout.getExercise().equalsIgnoreCase(exercise)) {
                 System.out.println(workout);
 
@@ -75,6 +76,7 @@ public class WorkoutManager {
 
             boolean alreadyDisplayed = false;
 
+            // Check earlier entries so each exercise only appears once.
             for (int j = 0; j < i; j++) {
                 if (workouts.get(j).getExercise()
                         .equalsIgnoreCase(exercise)) {
@@ -86,6 +88,7 @@ public class WorkoutManager {
 
                 double highestWeight = 0;
 
+                // Compare all entries for this exercise to find its highest recorded weight.
                 for (Workout workout : workouts) {
                     if (workout.getExercise()
                             .equalsIgnoreCase(exercise)) {
@@ -144,11 +147,13 @@ public class WorkoutManager {
     public void saveWorkouts() {
         File folder = new File("data");
 
+        // Create the data folder if it does not exist, such as after a fresh clone.
         if (!folder.exists()) {
             folder.mkdirs();
         }
 
         try {
+            // Rewrite the file with the full list so all previous workouts stay saved.
             FileWriter writer = new FileWriter(fileName);
 
             for (Workout workout : workouts) {
