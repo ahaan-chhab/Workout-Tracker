@@ -36,6 +36,7 @@ public class Main {
                     System.out.print("Exercise name: ");
                     String exercise = input.nextLine().trim();
 
+                    // Commas are not allowed because they are used to separate values in the CSV file.
                     while (exercise.isEmpty() || exercise.contains(",")) {
                         System.out.println("Enter a valid exercise name without commas.");
                         System.out.print("Exercise name: ");
@@ -46,6 +47,7 @@ public class Main {
                     int reps = getPositiveInt(input, "Reps per set: ");
                     double weight = getNonNegativeDouble(input, "Weight (lbs): ");
 
+                    // The date is generated automatically so users do not have to enter it themselves.
                     String date = LocalDate.now().toString();
 
                     Workout workout = new Workout(
