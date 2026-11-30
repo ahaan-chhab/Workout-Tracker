@@ -1,4 +1,3 @@
-
 public class Workout {
 
     private String date;
