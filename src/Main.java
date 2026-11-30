@@ -1,38 +1,86 @@
 
 import java.util.Scanner;
-import java.util.ArrayList;
+import java.time.LocalDate;
 
 public class Main {
 
-    static ArrayList<String> workoutEntries = new ArrayList<>();
-
     public static void main(String[] args) {
+
         Scanner input = new Scanner(System.in);
+        WorkoutManager manager = new WorkoutManager();
 
         boolean running = true;
 
         System.out.println("Welcome to FitTrack!");
 
         while (running) {
+
             System.out.println("\n===== FITTRACK =====");
             System.out.println("1. Log Workout");
             System.out.println("2. View Workout History");
             System.out.println("3. Track Progress");
-            System.out.println("4. Exit");
-            System.out.print("Choose an option: ");
+            System.out.println("4. View Personal Records");
+            System.out.println("5. Exit");
 
+            System.out.print("Choose an option: ");
             String choice = input.nextLine();
 
             if (choice.equals("1")) {
-                logWorkout(input);
+
+                boolean anotherExercise = true;
+
+                while (anotherExercise) {
+
+                    System.out.println("\n--- Log Exercise ---");
+
+                    System.out.print("Exercise name: ");
+                    String exercise = input.nextLine().trim();
+
+                    while (exercise.isEmpty() || exercise.contains(",")) {
+                        System.out.println("Enter a valid exercise name without commas.");
+                        System.out.print("Exercise name: ");
+                        exercise = input.nextLine().trim();
+                    }
+
+                    int sets = getPositiveInt(input, "Number of sets: ");
+                    int reps = getPositiveInt(input, "Reps per set: ");
+                    double weight = getNonNegativeDouble(input, "Weight (lbs): ");
+
+                    String date = LocalDate.now().toString();
+
+                    Workout workout = new Workout(
+                            date, exercise, sets, reps, weight
+                    );
+
+                    manager.addWorkout(workout);
+
+                    System.out.println("Workout saved!");
+
+                    System.out.print("Add another exercise? (yes/no): ");
+                    String answer = input.nextLine();
+
+                    anotherExercise = answer.equalsIgnoreCase("yes");
+                }
+
             } else if (choice.equals("2")) {
-                viewHistory();
+
+                manager.showHistory();
+
             } else if (choice.equals("3")) {
-                System.out.println("Progress tracking coming soon!");
+
+                manager.showProgress(input);
+
             } else if (choice.equals("4")) {
+
+                manager.showPersonalRecords();
+
+            } else if (choice.equals("5")) {
+
                 running = false;
                 System.out.println("Thanks for using FitTrack!");
+
             } else {
+
                 System.out.println("Invalid option. Please try again.");
             }
         }
@@ -40,44 +88,42 @@ public class Main {
         input.close();
     }
 
-    public static void logWorkout(Scanner input) {
-        String anotherExercise = "yes";
+    public static int getPositiveInt(Scanner input, String message) {
 
-        while (anotherExercise.equalsIgnoreCase("yes")) {
-            System.out.println("\n--- Log Exercise ---");
+        while (true) {
+            System.out.print(message);
 
-            System.out.print("Exercise name: ");
-            String exercise = input.nextLine();
+            try {
+                int number = Integer.parseInt(input.nextLine());
 
-            System.out.print("Number of sets: ");
-            String sets = input.nextLine();
+                if (number > 0) {
+                    return number;
+                }
 
-            System.out.print("Reps per set: ");
-            String reps = input.nextLine();
+                System.out.println("Please enter a number greater than zero.");
 
-            System.out.print("Weight (lbs): ");
-            String weight = input.nextLine();
-
-            String entry = exercise + " | " + sets + " sets | "
-                    + reps + " reps | " + weight + " lbs";
-
-            workoutEntries.add(entry);
-
-            System.out.println("Exercise logged!");
-
-            System.out.print("Add another exercise? (yes/no): ");
-            anotherExercise = input.nextLine();
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a valid whole number.");
+            }
         }
     }
 
-    public static void viewHistory() {
-        System.out.println("\n--- Workout History ---");
+    public static double getNonNegativeDouble(Scanner input, String message) {
 
-        if (workoutEntries.isEmpty()) {
-            System.out.println("No workouts logged yet.");
-        } else {
-            for (String entry : workoutEntries) {
-                System.out.println(entry);
+        while (true) {
+            System.out.print(message);
+
+            try {
+                double number = Double.parseDouble(input.nextLine());
+
+                if (Double.isFinite(number) && number >= 0) {
+                    return number;
+                }
+
+                System.out.println("Please enter a non-negative weight.");
+
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a valid number.");
             }
         }
     }

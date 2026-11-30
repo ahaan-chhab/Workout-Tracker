@@ -60,6 +60,48 @@ public class WorkoutManager {
         }
     }
 
+    public void showPersonalRecords() {
+        System.out.println("\n===== PERSONAL RECORDS =====");
+
+        if (workouts.isEmpty()) {
+            System.out.println("No workouts recorded yet.");
+            return;
+        }
+
+        for (int i = 0; i < workouts.size(); i++) {
+
+            Workout current = workouts.get(i);
+            String exercise = current.getExercise();
+
+            boolean alreadyDisplayed = false;
+
+            for (int j = 0; j < i; j++) {
+                if (workouts.get(j).getExercise()
+                        .equalsIgnoreCase(exercise)) {
+                    alreadyDisplayed = true;
+                }
+            }
+
+            if (!alreadyDisplayed) {
+
+                double highestWeight = 0;
+
+                for (Workout workout : workouts) {
+                    if (workout.getExercise()
+                            .equalsIgnoreCase(exercise)) {
+
+                        if (workout.getWeight() > highestWeight) {
+                            highestWeight = workout.getWeight();
+                        }
+                    }
+                }
+
+                System.out.println(exercise + ": "
+                        + highestWeight + " lbs");
+            }
+        }
+    }
+
     public void loadWorkouts() {
         File file = new File(fileName);
 
@@ -75,26 +117,37 @@ public class WorkoutManager {
                 String[] parts = line.split(",");
 
                 if (parts.length == 5) {
-                    Workout workout = new Workout(
-                            parts[0],
-                            parts[1],
-                            Integer.parseInt(parts[2]),
-                            Integer.parseInt(parts[3]),
-                            Double.parseDouble(parts[4])
-                    );
+                    try {
+                        Workout workout = new Workout(
+                                parts[0],
+                                parts[1],
+                                Integer.parseInt(parts[2]),
+                                Integer.parseInt(parts[3]),
+                                Double.parseDouble(parts[4])
+                        );
 
-                    workouts.add(workout);
+                        workouts.add(workout);
+
+                    } catch (NumberFormatException e) {
+                        System.out.println("Skipping invalid workout entry.");
+                    }
                 }
             }
 
             fileInput.close();
 
-        } catch (Exception e) {
+        } catch (IOException e) {
             System.out.println("Error loading workout history.");
         }
     }
 
     public void saveWorkouts() {
+        File folder = new File("data");
+
+        if (!folder.exists()) {
+            folder.mkdirs();
+        }
+
         try {
             FileWriter writer = new FileWriter(fileName);
 
